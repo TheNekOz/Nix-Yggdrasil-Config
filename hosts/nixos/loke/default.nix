@@ -1,5 +1,4 @@
-# This is your system's configuration file.
-# Use this to configure your system environment (it replaces /etc/nixos/configuration.nix)
+# Loke - Test VM
 {
   inputs,
   lib,
@@ -11,16 +10,19 @@
   imports = [
     # If you want to use modules your own flake exports (from modules/nixos):
     # inputs.self.nixosModules.example
-
+    #
     # Or modules from other flakes (such as nixos-hardware):
     # inputs.hardware.nixosModules.common-cpu-amd
     # inputs.hardware.nixosModules.common-ssd
 
     # You can also split up your configuration and import pieces of it here:
-    # ./users.nix
-
-    # Import your generated (nixos-generate-config) hardware configuration
+    ../configuration.nix # Shared defaults
     ./hardware-configuration.nix
+    ../desktop.nix
+    ./users.nix
+
+    # Modules
+    inputs.home-manager.nixosModules.home-manager
   ];
 
   nixpkgs = {
@@ -30,6 +32,10 @@
       inputs.self.overlays.additions
       inputs.self.overlays.modifications
       inputs.self.overlays.unstable-packages
+
+      # CachyOS Kernel Overlay (Add this line)
+      inputs.nix-cachyos-kernel.overlays.pinned
+
 
       # You can also add overlays exported from other flakes:
       # neovim-nightly-overlay.overlays.default
@@ -48,52 +54,58 @@
     };
   };
 
+  # Apply Kernel specific to this virtual machine
+  boot.kernelPackages = pkgs.cachyosKernels.linuxPackages-cachyos-bore; # No LTO to avoid compilation with LTO in case of cache miss
+
   nix = {
     settings = {
       # Enable flakes and new 'nix' command
       experimental-features = "nix-command flakes";
       # Opinionated: disable global registry
       flake-registry = "";
+      system-features = [ "gccarch-x86-64" "big-parallel" "kvm" ];
     };
     # Opinionated: disable channels
     channel.enable = false;
   };
 
-  # FIXME: Add the rest of your current configuration
-
-  # TODO: Set your hostname
-  networking.hostName = "your-hostname";
-
-  # TODO: Configure your system-wide user settings (groups, etc), add more users as needed.
-  users.users = {
-    # FIXME: Replace with your username
-    your-username = {
-      # TODO: You can set an initial password for your user.
-      # If you do, you can skip setting a root password by passing '--no-root-passwd' to nixos-install.
-      # Be sure to change it (using passwd) after rebooting!
-      initialPassword = "correcthorsebatterystaple";
-      isNormalUser = true;
-      openssh.authorizedKeys.keys = [
-        # TODO: Add your SSH public key(s) here, if you plan on using SSH to connect
-      ];
-      # TODO: Be sure to add any other groups you need (such as networkmanager, audio, docker, etc)
-      extraGroups = ["wheel"];
-    };
-  };
-
-  # This setups a SSH server. Very important if you're setting up a headless system.
-  # Feel free to remove if you don't need it.
-  services.openssh = {
+  virtualisation.libvirtd = {
     enable = true;
+    qemu.vhostUserPackages = with pkgs; [
+      virtiofsd
+    ];
+  };
+
+  fileSystems."/mnt/github" = {
+    device = "github";
+    fsType = "virtiofs";
+    options = [ "defaults" ];
+  };
+
+  # Networking
+  networking.networkmanager.enable = true;
+  networking.hostName = "loke";
+  networking.hostId = "a3dc6a73"; # Random 8-character hex string
+
+  # Hardware
+  hardware.bluetooth = {
+    enable = true;
+    powerOnBoot = true; # Powers on the adapter automatically at startup
     settings = {
-      # Opinionated: forbid root login through SSH.
-      PermitRootLogin = "no";
-      # Opinionated: use keys only.
-      # Remove if you want to SSH using passwords
-      PasswordAuthentication = false;
+      General = {
+        Experimental = true; # Enables battery level reporting for Bluetooth devices
+        FastConnectable = true;
+      };
     };
   };
+
+  # Services
+  services.tuned.enable = true;
+
+  # AppImage
+  programs.appimage.enable = true;
+  programs.appimage.binfmt = true;
 
   # https://nixos.wiki/wiki/FAQ/When_do_I_update_stateVersion
-  system.stateVersion = "25.11";
+  system.stateVersion = "26.05";
 }

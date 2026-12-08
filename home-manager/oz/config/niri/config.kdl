@@ -1,0 +1,84 @@
+spawn-at-startup "dms" "run"
+include optional=true "dms/colors.kdl"
+include optional=true "dms/layout.kdl"
+include optional=true "dms/alttab.kdl"
+include optional=true "dms/binds.kdl"
+
+binds {
+        // Open Application Launcher / Dux Shell
+        Mod+D { spawn "dms" "ipc" "call" "spotlight" "toggle"; }
+        Mod+Space { spawn "dms" "toggle" "overview"; }
+
+        // Shortcut overview
+        Mod+Shift+O { show-hotkey-overlay; }
+
+        // Core App Shortcuts
+        Mod+Return { spawn "ghostty"; }
+        Mod+E { spawn "dfiles"; }
+
+        // --- Window Management ---
+        Mod+Q { close-window; }
+        Mod+F { maximize-column; }
+        Mod+Shift+F { fullscreen-window; }
+        Mod+C { center-column; }
+        Mod+T { toggle-window-floating; }
+
+        // --- Screenshot Utility ---
+        Print { spawn "niri-shot" "--region"; }
+        Ctrl+Print { spawn "niri-shot" "--fullscreen"; }
+        Alt+Print { spawn "niri-shot" "--window"; }
+
+
+
+        // --- Focus Navigation ---
+        Mod+Left  { focus-column-left; }
+        Mod+Right { focus-column-right; }
+        Mod+Up    { focus-window-or-workspace-up; }
+        Mod+Down  { focus-window-or-workspace-down; }
+
+        Mod+H { focus-column-left; }
+        Mod+L { focus-column-right; }
+        Mod+K { focus-window-or-workspace-up; }
+        Mod+J { focus-window-or-workspace-down; }
+
+        // --- Move Windows / Columns ---
+        Mod+Ctrl+Left  { move-column-left; }
+        Mod+Ctrl+Right { move-column-right; }
+        Mod+Ctrl+Up    { move-window-to-workspace-up; }
+        Mod+Ctrl+Down  { move-window-to-workspace-down; }
+
+        Mod+Ctrl+H { move-column-left; }
+        Mod+Ctrl+L { move-column-right; }
+
+        // --- Workspaces ---
+        Mod+1 { focus-workspace 1; }
+        Mod+2 { focus-workspace 2; }
+        Mod+3 { focus-workspace 3; }
+        Mod+4 { focus-workspace 4; }
+
+        Mod+Shift+1 { move-column-to-workspace 1; }
+        Mod+Shift+2 { move-column-to-workspace 2; }
+        Mod+Shift+3 { move-column-to-workspace 3; }
+        Mod+Shift+4 { move-column-to-workspace 4; }
+
+        // --- Audio & Media (Works when screen is locked) ---
+        XF86AudioRaiseVolume allow-when-locked=true { spawn "wpctl" "set-volume" "@DEFAULT_AUDIO_SINK@" "5%+"; }
+        XF86AudioLowerVolume allow-when-locked=true { spawn "wpctl" "set-volume" "@DEFAULT_AUDIO_SINK@" "5%-"; }
+        XF86AudioMute        allow-when-locked=true { spawn "wpctl" "set-mute" "@DEFAULT_AUDIO_SINK@" "toggle"; }
+
+        // --- Session Controls ---
+        Mod+Shift+E { quit; }
+        Mod+Shift+Slash { show-hotkey-overlay; }
+}
+input {
+    keyboard {
+        xkb {
+            layout "no"
+        }
+    }
+}
+window-rule { // Steam Notification Fix
+    match app-id="steam" title=r#"^notificationtoasts_\d+_desktop$"#
+    default-floating-position x=10 y=10 relative-to="bottom-right"
+    open-focused false
+}
