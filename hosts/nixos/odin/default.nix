@@ -22,6 +22,7 @@
     ./users.nix
 
     # Modules
+    inputs.self.nixosModules.noctalia-umbriel
     inputs.home-manager.nixosModules.home-manager
   ];
 
@@ -104,19 +105,6 @@
   programs.appimage.enable = true;
   programs.appimage.binfmt = true;
 
-  # Noctalia Greeter
-  services.displayManager.noctalia-greeter = {
-    enable = true;
-    settings = {
-      cursor = {
-        theme = "Bibata-Modern-Ice";
-        size = 24;
-        path = pkgs.bibata-cursors;
-      };
-    };
-  };
-  environment.systemPackages = [
-  ];
 
   # https://nixos.wiki/wiki/FAQ/When_do_I_update_stateVersion
   system.stateVersion = "26.05";

@@ -22,6 +22,7 @@
     ./users.nix
 
     # Modules
+    inputs.self.nixosModules.noctalia-umbriel
     inputs.home-manager.nixosModules.home-manager
   ];
 

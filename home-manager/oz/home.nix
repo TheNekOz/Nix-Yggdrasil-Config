@@ -19,7 +19,9 @@
     # ./nvim.nix
     ../desktop.nix
     inputs.nix-flatpak.homeManagerModules.nix-flatpak
-    # ./config/umbriel.nix
+
+    # Desktop environment (swap for inputs.self.homeManagerModules.dux-niri)
+    inputs.self.homeManagerModules.noctalia-umbriel
   ];
   fonts.fontconfig = {
     defaultFonts = {

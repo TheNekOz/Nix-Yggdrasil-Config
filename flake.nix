@@ -6,11 +6,13 @@
       "https://cache.nixos.org"
       "https://cache.m7.rs"
       "https://cache.lantian.pub/lantian"
+      "https://noctalia.cachix.org"
     ];
     extra-trusted-public-keys = [
       "cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY="
       "cache.m7.rs:kszZ/NSwE/TjhOcPPQ16IuUiuRSisdiIwhKZCxguaWg="
       "lantian:WVGO7vsRMSEN+h7Lp7kv6SAmrkEXgUGbbXm7jMDjBuQ="
+      "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4="
     ];
   };
 
@@ -34,7 +36,7 @@
     # Nix CachyOS Kernel
     nix-cachyos-kernel.url = "github:xddxdd/nix-cachyos-kernel/release";
 
-    # Shell
+    # Dux shell (Dux + Niri desktop environment)
     dms = {
       url = "github:duxlabs-dev/dux-shell/stable";
       inputs.nixpkgs.follows = "nixpkgs-unstable";
@@ -47,6 +49,25 @@
       url = "github:duxlabs-dev/dux-greeter";
       inputs.nixpkgs.follows = "nixpkgs-unstable";
     };
+    niri-shot.url = "github:otaviosoaresp/niri-shot";
+
+    # Noctalia desktop shell
+    # The 'cachix' branch tracks the latest commit with pre-built binaries.
+    # Do not add 'inputs.nixpkgs.follows' here, or the binary cache misses.
+    noctalia = {
+      url = "github:noctalia-dev/noctalia/cachix";
+    };
+
+    # Umbriel Wayland compositor
+    umbriel = {
+      url = "github:noctalia-dev/umbriel/cachix";
+    };
+
+    # Noctalia Greeter (login screen)
+    noctalia-greeter = {
+      url = "github:noctalia-dev/noctalia-greeter";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
 
     # Zen Browser
     zen-browser = {
@@ -56,16 +77,12 @@
             home-manager.follows = "home-manager";
           };
     };
-
-    # Niri Shot
-    niri-shot.url = "github:otaviosoaresp/niri-shot";
   };
 
   outputs = {
     self,
     nixpkgs,
     home-manager,
-    dux-greeter,
     nix-flatpak,
     ...
   } @ inputs: let

@@ -22,7 +22,7 @@ files = []
 # https://docs.noctalia.dev/umbriel/configuration/#general
 #
 [general]
-autostart = ["dms run", "ghostty"]
+autostart = ["noctalia", "ghostty"]
 xwayland = true
 # Sharp X11 apps and games on scaled outputs; they see physical resolutions.
 xwayland_native_resolution = true
@@ -147,6 +147,7 @@ button_background = true # Show colored backgrounds behind the symbols.
 # [input]
 #
 [input.keyboard]
+layout = "no"
 numlock_toggle = true
 
 # Focus can follow the pointer across tiled, floating, and pinned windows.
@@ -170,7 +171,7 @@ numlock_toggle = true
 [keybinds]
 
 # Applications and session
-"Mod+Return" = { action = "spawn kitty", repeat = false }
+"Mod+Return" = { action = "spawn ghostty", repeat = false }
 "Mod" = "spawn noctalia msg panel-toggle launcher"
 "Mod+Q" = { action = "window-close", repeat = false }
 "Mod+Escape" = "session-quit"
