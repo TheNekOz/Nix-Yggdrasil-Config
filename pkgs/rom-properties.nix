@@ -10,6 +10,7 @@
 {
   lib,
   stdenv,
+  fetchFromGitHub,
   cmake,
   ninja,
   pkg-config,
@@ -39,9 +40,11 @@ stdenv.mkDerivation (finalAttrs: {
   pname = "rom-properties";
   version = "2.9";
 
-  src = builtins.fetchTarball {
-    url = "https://github.com/GerbilSoft/rom-properties/archive/v${finalAttrs.version}.tar.gz";
-    sha256 = "z5eSh0Im97dBmccNqeow9v41NOb2fE6osRzr88+f8fE=";
+  src = fetchFromGitHub {
+    owner = "GerbilSoft";
+    repo = "rom-properties";
+    rev = "v${finalAttrs.version}";
+    hash = "sha256-z5eSh0Im97dBmccNqeow9v41NOb2fE6osRzr88+f8fE=";
   };
 
   nativeBuildInputs = [
