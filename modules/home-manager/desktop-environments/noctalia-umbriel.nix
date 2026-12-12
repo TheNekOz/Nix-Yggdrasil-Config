@@ -72,6 +72,11 @@
       xdg-utils # nix-search "Open ..." actions
       libqalculate # calculator-plus (qalc)
       evtest # bongocat keyboard reactivity
+
+      # Optional plugin dependencies
+      uwsm # home-drawer (uwsm-app)
+      sshfs # phone-connect SFTP browsing
+      tack # nixos-updates tack pins
     ];
   };
 
