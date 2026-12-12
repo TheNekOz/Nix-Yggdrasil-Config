@@ -77,12 +77,13 @@
     ];
   };
 
-  fileSystems."/mnt/github" = {
-    device = "github";
-    fsType = "virtiofs";
-    options = [ "defaults" ];
-  };
-
+  /*
+    fileSystems."/mnt/github" = {
+      device = "github";
+      fsType = "virtiofs";
+      options = [ "defaults" ];
+    };
+  */
   # Networking
   networking.networkmanager.enable = true;
   networking.hostName = "loke";
