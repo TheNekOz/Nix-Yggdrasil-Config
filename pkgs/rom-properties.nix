@@ -41,7 +41,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   src = builtins.fetchTarball {
     url = "https://github.com/GerbilSoft/rom-properties/archive/v${finalAttrs.version}.tar.gz";
-    sha256 = "172c93326abe99a4c3f7d76ea12c94811fbf52a79c7e3b2cda8e1341ecba519a";
+    sha256 = "56379c4a7d0c2b840056f24f533734b6f59de92f650de26c1156053f7b3629b8";
   };
 
   nativeBuildInputs = [
