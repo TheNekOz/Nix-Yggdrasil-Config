@@ -44,7 +44,7 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "GerbilSoft";
     repo = "rom-properties";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-z5eSh0Im97dBmccNqeow9v41NOb2fE6osRzr88+f8fE=";
+    hash = "sha256-nOqCmtESYjPRpEa6vkBLK+dhnGXBkAXAc1RBpPkffSM=";
   };
 
   nativeBuildInputs = [
