@@ -16,7 +16,7 @@
 
   services.xserver.xkb = {
     layout = "no";
-    variant = ""; # La stå tom for standard, eller f.eks. "nodeadkeys"
+    variant = ""; # Leave empty for standard
   };
 
   # Storage
