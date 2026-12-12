@@ -36,7 +36,43 @@
           ];
         };
       };
+
+      # Plugins are fetched from the built-in official and community git
+      # sources and activated by their fully-qualified "<author>/<plugin>" id.
+      plugins.enabled = [
+        # Community
+        "vn1k/icons"
+        "liamwh/emoji-picker"
+        "anddevel/home-drawer"
+        "fisherman/mathsym"
+        "knyrps/nix-search"
+        "mindnbytes/nix-status"
+        "dmopp/nixos-updates"
+        "icefish/phone-connect"
+        "dotnetrob/cat"
+        "samuelskovbakke/calculator-plus"
+        "raycursive/discord-voice"
+
+        # Official
+        "noctalia/bongocat"
+        "noctalia/kaomoji"
+        "noctalia/umbriel-companion"
+        "barrulus/umbriel-shaders"
+      ];
     };
+
+    # Commands the plugins above expect on Noctalia's PATH. The module wraps
+    # the shell with these instead of rebuilding it.
+    extraPackages = with pkgs; [
+      python3 # icons, discord-voice
+      zenity # icons folder picker
+      fzf # mathsym, nix-search
+      wtype # mathsym optional paste
+      nix-search-tv # nix-search
+      xdg-utils # nix-search "Open ..." actions
+      libqalculate # calculator-plus (qalc)
+      evtest # bongocat keyboard reactivity
+    ];
   };
 
   programs.umbriel = {

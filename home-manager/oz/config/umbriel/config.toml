@@ -15,7 +15,8 @@ files = []
 
 [include.optional]
 # Written by Noctalia's built-in "umbriel" template.
-files = ["noctalia.toml"]
+# noctalia-shaders.toml is written by the "barrulus/umbriel-shaders" plugin.
+files = ["noctalia.toml", "noctalia-shaders.toml"]
 
 # ==============================================================================
 # General
