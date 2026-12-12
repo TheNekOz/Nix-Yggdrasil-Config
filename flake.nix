@@ -69,6 +69,13 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    # Luciole file manager
+    # The 'cachix' branch tracks the latest commit with pre-built binaries.
+    # Do not add 'inputs.nixpkgs.follows' here, or the binary cache misses.
+    luciole = {
+      url = "github:noctalia-dev/luciole/cachix";
+    };
+
     # Zen Browser
     zen-browser = {
           url = "github:0xc000022070/zen-browser-flake";

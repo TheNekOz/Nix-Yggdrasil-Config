@@ -14,7 +14,8 @@
 files = []
 
 [include.optional]
-files = []
+# Written by Noctalia's built-in "umbriel" template.
+files = ["noctalia.toml"]
 
 # ==============================================================================
 # General
@@ -36,6 +37,15 @@ xwayland_native_resolution = true
 # nvidia_sync_workaround = false
 # Modal dialogs hang on their parent window and follow it. Turn this off to keep them ordinary windows.
 # attach_modal_dialogs = false
+
+# ==============================================================================
+# Environment
+# Variables exported to Umbriel and everything started in its session.
+# https://docs.noctalia.dev/umbriel/configuration/#environment
+#
+[environment]
+# Match the Qt palette Noctalia writes through its "qt" template.
+QT_QPA_PLATFORMTHEME = "qt6ct"
 
 # ==============================================================================
 # Lid events

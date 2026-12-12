@@ -62,8 +62,11 @@
     appimage-run
     jstest-gtk
     kdePackages.kdeconnect-kde
-    kdePackages.dolphin
     kdePackages.partitionmanager
     gnome-disk-utility
+
+    # ROM/disc-image thumbnails for Luciole (freedesktop thumbnailer).
+    # The Properties tab and custom columns are Nautilus/Dolphin-only.
+    rom-properties
   ];
 }

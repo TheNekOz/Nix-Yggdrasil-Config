@@ -102,11 +102,14 @@
       "text/x-typst"                  = [ "vscodium.desktop" ];
       "text/*"                        = [ "zed.desktop" ];
 
+      # Files
+      "inode/directory"               = [ "dev.noctalia.luciole.desktop" ];
+
       # Archives
-      "application/zip"               = [ "dux-files.desktop" ];
-      "application/gzip"              = [ "dux-files.desktop" ];
-      "application/vnd.tar"           = [ "dux-files.desktop" ];
-      "application/*"                 = [ "dux-files.desktop" ];
+      "application/zip"               = [ "dev.noctalia.luciole.desktop" ];
+      "application/gzip"              = [ "dev.noctalia.luciole.desktop" ];
+      "application/vnd.tar"           = [ "dev.noctalia.luciole.desktop" ];
+      "application/*"                 = [ "dev.noctalia.luciole.desktop" ];
 
       # Spotify / gaming schemes
       "x-scheme-handler/steam"        = [ "steam.desktop" ];
