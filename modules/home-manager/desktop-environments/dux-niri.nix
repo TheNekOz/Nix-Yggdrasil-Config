@@ -35,11 +35,4 @@
 
   # Niri configuration
   xdg.configFile."niri/config.kdl".source = ../../../home-manager/oz/config/niri/config.kdl;
-
-  # Wallpaper daemon used alongside Dux
-  xdg.configFile."neowall/config.vibe".text = ''
-    default {
-        shader cross_galactic_ocean.glsl
-    }
-  '';
 }

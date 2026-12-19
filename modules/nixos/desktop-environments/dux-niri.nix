@@ -70,7 +70,6 @@
     ];
     misc = with pkgs; [
       xwayland-satellite
-      neowall
       libappindicator-gtk3 # Dux Shell
       bubblewrap # Required for Dux Files thumbnail sandboxing
       evtest # Bongo Cat
